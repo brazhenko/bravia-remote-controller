@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1024"
+  height="1024"
+  viewBox="0 0 1024 1024"
+  role="img"
+  aria-label="Remote control icon"
+>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+
+    <linearGradient id="remote" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#cbd5e1"/>
+    </linearGradient>
+
+    <linearGradient id="btn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background (rounded square for iOS masks) -->
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
+
+  <!-- Ultra-simple remote: silhouette + a few buttons -->
+  <g filter="url(#shadow)">
+    <!-- Remote body -->
+    <rect x="352" y="160" width="320" height="704" rx="120" fill="url(#remote)"/>
+    <!-- Subtle inner inset -->
+    <rect x="380" y="188" width="264" height="648" rx="96" fill="#0b1220" opacity="0.08"/>
+
+    <!-- Small indicator dot -->
+    <circle cx="512" cy="232" r="10" fill="#0b1220" opacity="0.35"/>
+
+    <!-- Buttons: one big + three small (super obvious) -->
+    <!-- Big top button -->
+    <circle cx="512" cy="340" r="56" fill="url(#btn)"/>
+    <circle cx="512" cy="340" r="18" fill="#e5e7eb" opacity="0.9"/>
+
+    <!-- Middle two buttons -->
+    <rect x="416" y="468" width="88" height="72" rx="28" fill="url(#btn)"/>
+    <rect x="520" y="468" width="88" height="72" rx="28" fill="url(#btn)"/>
+
+    <!-- Bottom wide button -->
+    <rect x="416" y="592" width="192" height="80" rx="32" fill="url(#btn)"/>
+    <rect x="456" y="624" width="112" height="16" rx="8" fill="#e5e7eb" opacity="0.85"/>
+  </g>
+</svg>

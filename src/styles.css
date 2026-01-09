@@ -1,0 +1,529 @@
+/* ============== RESET & BASE ============== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ============== COMPACT INLINE BUTTONS ============== */
+/* Use for small icon-only or short-label buttons inside rows (e.g. "Set Default Volume") */
+.btn-compact {
+    padding: 0.5rem 0.75rem;
+    min-height: 44px;
+    min-width: 44px;
+    gap: 6px;
+    font-size: 0.875rem;
+}
+
+.btn-compact svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* 2× badge overlay for compact seek buttons */
+.btn-compact.btn-x2 {
+    padding-right: 1.35rem; /* room for badge */
+}
+
+.btn-compact.btn-x2::after {
+    content: "2×";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    height: 18px;
+    min-width: 18px;
+    padding: 0 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.9);
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 2px 6px var(--shadow);
+    pointer-events: none;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: fixed;
+    background: #0f172a; /* Фон для safe areas */
+}
+
+body {
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+        Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+    /* Убираем padding - будем использовать его внутри компонентов */
+}
+
+#root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============== THEME VARIABLES ============== */
+:root[data-theme="light"] {
+    --bg-start: #ffffff;
+    --bg-end: #f0f4f8;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.9);
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --accent: #0ea5e9;
+    --accent-hover: #0284c7;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --success: #10b981;
+    --danger: #ef4444;
+}
+
+:root[data-theme="dark"] {
+    --bg-start: #0f172a;
+    --bg-end: #000000;
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(30, 41, 59, 0.8);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --accent: #06b6d4;
+    --accent-hover: #0891b2;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --success: #22c55e;
+    --danger: #f43f5e;
+}
+
+/* ============== LAYOUT ============== */
+.app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    color: var(--text-primary);
+}
+
+.content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 1rem 1rem;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ============== STATUS BAR ============== */
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 0.875rem;
+    box-shadow: 0 2px 8px var(--shadow);
+    /* iOS PWA с black status bar уже резервирует место, просто добавляем минимальный отступ */
+}
+
+.status-ip {
+    flex: 1;
+    font-weight: 500;
+}
+
+.status-connection,
+.status-power {
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.status-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-reload {
+    position: relative;
+    overflow: hidden;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    transition: transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-reload:active {
+    transform: rotate(180deg);
+}
+
+/* ============== TAB BAR ============== */
+.tab-bar {
+    display: flex;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--glass-border);
+    box-shadow: 0 -2px 8px var(--shadow);
+    /* Без padding - он будет в .tab */
+}
+
+.tab {
+    flex: 1;
+    padding: 1rem 0.5rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-top: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    /* iOS safe area - добавляем к существующему padding */
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+.tab.active {
+    color: var(--accent);
+    border-top-color: var(--accent);
+    background: rgba(6, 182, 212, 0.05);
+}
+
+.tab:active {
+    /* Ripple only, no scale */
+}
+
+/* ============== PAGE ============== */
+.page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding-top: 1rem;
+}
+
+.control-section {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 16px var(--shadow);
+}
+
+.control-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+/* ============== BUTTONS ============== */
+.btn {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px var(--shadow);
+    min-height: 44px;
+    touch-action: manipulation;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Bigger icons inside the D-pad buttons */
+.dpad .btn svg {
+    width: 28px;
+    height: 28px;
+}
+
+.dpad-ok svg {
+    width: 32px;
+    height: 32px;
+}
+
+.btn:hover {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.btn:active {
+    /* Ripple only, no scale */
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Ripple Effect */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    animation: ripple-animation 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.btn-success {
+    background: var(--success);
+    color: white;
+    border-color: var(--success);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+}
+
+.btn-secondary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.btn-timer {
+    font-size: 1.125rem;
+}
+
+.btn-app {
+    font-size: 1.25rem;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* ============== BUTTON LAYOUTS ============== */
+.button-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.button-row .btn {
+    flex: 1;
+}
+
+.button-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* ============== D-PAD ============== */
+.dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0.5rem;
+
+    /* Make each D-pad cell square */
+    width: min(90vw, 320px);
+    aspect-ratio: 1 / 1;
+
+    margin: 0 auto;
+}
+
+.dpad-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.dpad-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.dpad-ok {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 1.25rem;
+    font-weight: 600;
+    background: var(--accent);
+    color: white;
+}
+
+.dpad-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.dpad-down {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+/* ============== TIMER DISPLAY ============== */
+.timer-display {
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 16px;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+}
+
+.timer-display.active {
+    border-color: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 var(--accent);
+    }
+    50% {
+        box-shadow: 0 0 0 8px transparent;
+    }
+}
+
+.timer-text {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.timer-countdown {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* ============== FORM ============== */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    font-size: 1rem;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+/* ============== DISCOVERY ============== */
+.discovered-ips {
+    margin-top: 1rem;
+}
+
+.discovered-ips p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.ip-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ip-chip {
+    position: relative;
+    overflow: hidden;
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ip-chip:active {
+    /* Ripple only, no scale */
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 480px) {
+    .status-bar {
+        font-size: 0.75rem;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .control-section {
+        padding: 1rem;
+    }
+
+    .btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .tab {
+        font-size: 0.75rem;
+        padding: 0.75rem 0.25rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .page {
+        padding-top: 2rem;
+    }
+
+    .content {
+        padding: 0 2rem 2rem;
+    }
+}

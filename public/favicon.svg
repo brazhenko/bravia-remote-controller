@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#0f172a" rx="40"/>
+  
+  <!-- TV Screen -->
+  <rect x="40" y="40" width="120" height="80" rx="8" fill="#06b6d4" opacity="0.2"/>
+  <rect x="45" y="45" width="110" height="70" rx="4" fill="#06b6d4"/>
+  
+  <!-- Remote Control -->
+  <rect x="70" y="135" width="60" height="50" rx="6" fill="#cbd5e1"/>
+  
+  <!-- Buttons -->
+  <circle cx="100" cy="150" r="8" fill="#0f172a"/>
+  <circle cx="85" cy="170" r="5" fill="#0f172a"/>
+  <circle cx="100" cy="170" r="5" fill="#0f172a"/>
+  <circle cx="115" cy="170" r="5" fill="#0f172a"/>
+</svg>
+

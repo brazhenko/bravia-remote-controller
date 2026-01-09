@@ -1,0 +1,16 @@
+{
+  "version": "2.0",
+  "tv": {
+    "device_name": "main",
+    "ip_address": "192.168.88.242",
+    "security_token": "4395"
+  },
+  "preferences": {
+    "default_volume": 12,
+    "theme": "dark"
+  },
+  "timer": {
+    "scheduled": false,
+    "shutdown_at": null
+  }
+}
